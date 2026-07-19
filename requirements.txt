@@ -1,0 +1,8 @@
+pandas>=2.0
+numpy>=1.24
+# Optional, for production NLP (swap in for src/nlp_sentiment.py's custom lexicon engine):
+# vaderSentiment>=3.3.2
+# nltk>=3.8
+# Optional, for a real live scraper (see src/scraper.py fetch_reviews_live docstring):
+# requests>=2.31
+# beautifulsoup4>=4.12
