@@ -105,17 +105,17 @@ sentiment bubble chart.
 The sample dataset is generated (`generate_sample_data.py`) to match
 the dashboard's headline numbers exactly:
 
-| KPI | Dashboard | This pipeline |
-|---|---|---|
-| Total Reviews | 23,486 | 23,486 |
-| Recommendation Rate | 82.65% | 82.65% |
-| Positive / Neutral / Negative | 71.12% / 16.70% / 12.18% | 71.15% / 16.71%* / 12.14% (NLP-derived, not copied) |
-| Rating distribution (1–5 stars) | 1,127 / 1,606 / 2,947 / 6,688 / 11,118 | identical |
-| Reviews by Department | Dresses 36.8%, Tops 27.8%, Intimates 18.4%, Pants 12.7%, Jackets 4.3% | identical |
-| Avg. Feedback Count | 6.85 | 6.84 |
+| KPI                             | Dashboard                                                             | This pipeline                                        |
+| ------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| Total Reviews                   | 23,486                                                                | 23,486                                               |
+| Recommendation Rate             | 82.65%                                                                | 82.65%                                               |
+| Positive / Neutral / Negative   | 71.12% / 16.70% / 12.18%                                              | 71.15% / 16.71%\* / 12.14% (NLP-derived, not copied) |
+| Rating distribution (1–5 stars) | 1,127 / 1,606 / 2,947 / 6,688 / 11,118                                | identical                                            |
+| Reviews by Department           | Dresses 36.8%, Tops 27.8%, Intimates 18.4%, Pants 12.7%, Jackets 4.3% | identical                                            |
+| Avg. Feedback Count             | 6.85                                                                  | 6.84                                                 |
 
 \* Sentiment % here comes from the NLP engine scoring the review
-*text*, not from copying the rating — on this templated sample text it
+_text_, not from copying the rating — on this templated sample text it
 tracks the rating-derived label closely; on real scraped text, expect
 typical 80–90% agreement between star rating and text sentiment, which
 is itself a useful QA metric surfaced in `pipeline.py`'s console output.
@@ -128,6 +128,7 @@ the exact histogram counts, so its average rating (4.07) is the
 internally-consistent value.
 
 ## Productionizing further
+
 - Schedule `pipeline.py` via cron / Airflow / a Power BI Gateway
   scheduled refresh for the "Data Last Refreshed" timestamp to be real.
 - Swap `nlp_sentiment.py`'s lexicon engine for `vaderSentiment` or a
@@ -138,3 +139,7 @@ internally-consistent value.
   to be portable with minimal changes.
 - Add a `dbt` layer between `fact_reviews` and the Power BI model for
   testable, version-controlled transformations.
+
+# executive-dashboard-project
+
+Power BI Executive Dashboard with Python, SQL and NLP for customer sentiment analysis.
